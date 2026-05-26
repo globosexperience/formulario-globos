@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>¡Quiero Conocerte! — Un Viaje por el Mundo de la Decoración con Globos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --purple: #8B5CF6;
+  --purple-light: #A78BFA;
+  --purple-glow: #7C3AED;
+  --purple-dim: #4C1D95;
+  --gold: #D4A017;
+  --gold-light: #F0C040;
+  --bg: #090909;
+  --surface2: #1a1a1a;
+  --text: #F5F3FF;
+  --muted: #9CA3AF;
+  --border: rgba(139,92,246,0.25);
+}
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---- BACKGROUND ---- */
+#particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.particle { position: absolute; border-radius: 50%; background: var(--purple); opacity: 0; animation: floatUp linear infinite; }
+@keyframes floatUp {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.15; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+.orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 1; }
+.orb-1 { width: 300px; height: 300px; background: rgba(109,40,217,0.15); top: -80px; right: -80px; }
+.orb-2 { width: 220px; height: 220px; background: rgba(139,92,246,0.10); bottom: -60px; left: -60px; }
+
+/* ---- PROGRESS ---- */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--purple-dim), var(--purple), var(--purple-light));
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  z-index: 100; box-shadow: 0 0 8px rgba(139,92,246,0.8);
+}
+.step-counter {
+  position: fixed; top: 1rem; right: 1rem;
+  font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em;
+  z-index: 100; opacity: 0; transition: opacity 0.3s;
+}
+.step-counter.visible { opacity: 1; }
+
+/* ---- SCREENS ---- */
+.screen {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  padding-top: calc(1.5rem + env(safe-area-inset-top));
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  z-index: 10; opacity: 0; transform: translateY(30px); pointer-events: none;
+  transition: opacity 0.55s cubic-bezier(0.4,0,0.2,1), transform 0.55s cubic-bezier(0.4,0,0.2,1);
+}
+.screen.active  { opacity: 1; transform: translateY(0); pointer-events: all; }
+.screen.exit    { opacity: 0; transform: translateY(-30px); pointer-events: none; }
+
+.screen-scroll {
+  position: fixed; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: 4.5rem 1.5rem 5rem;
+  padding-top: calc(4.5rem + env(safe-area-inset-top));
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  z-index: 10; opacity: 0; transform: translateY(30px); pointer-events: none;
+  transition: opacity 0.55s cubic-bezier(0.4,0,0.2,1), transform 0.55s cubic-bezier(0.4,0,0.2,1);
+}
+.screen-scroll.active { opacity: 1; transform: translateY(0); pointer-events: all; }
+.screen-scroll.exit   { opacity: 0; transform: translateY(-30px); pointer-events: none; }
+
+/* ---- HERO ---- */
+#screen-0 { text-align: center; }
+.hero-subtitle {
+  font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--purple-light); margin-bottom: 1rem; font-weight: 300;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 10vw, 5.5rem);
+  font-weight: 700; line-height: 1.05;
+  background: linear-gradient(135deg, #fff 30%, var(--purple-light) 70%, var(--purple) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 2rem;
+}
+.hero-title em { font-style: italic; display: block; }
+.start-btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.9rem 2.2rem;
+  background: var(--purple); color: #fff; border: none; border-radius: 50px;
+  font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+  cursor: pointer; letter-spacing: 0.04em;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 0 25px rgba(139,92,246,0.4);
+  -webkit-appearance: none; touch-action: manipulation;
+  min-height: 48px;
+}
+.start-btn:active { background: var(--purple-glow); transform: scale(0.97); }
+
+/* ---- QUESTION ---- */
+.question-wrap { max-width: 640px; width: 100%; }
+.q-num {
+  font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--purple-light); margin-bottom: 0.4rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.q-num::after { content: ''; display: inline-block; width: 18px; height: 1px; background: var(--purple-light); }
+.q-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 4.5vw, 2rem);
+  font-weight: 400; line-height: 1.3; color: #fff; margin-bottom: 0.35rem;
+}
+.q-required {
+  font-size: 0.7rem; color: #E879A0; letter-spacing: 0.07em;
+  margin-bottom: 1.25rem; display: flex; align-items: center; gap: 4px;
+}
+.q-required::before { content: '★'; font-size: 0.62rem; }
+
+.q-input {
+  width: 100%; background: transparent; border: none;
+  border-bottom: 2px solid var(--border);
+  padding: 0.7rem 0;
+  font-family: 'DM Sans', sans-serif; font-size: 1.05rem; font-weight: 300;
+  color: var(--text); outline: none; transition: border-color 0.3s;
+  caret-color: var(--purple-light);
+  -webkit-appearance: none; border-radius: 0;
+}
+.q-input:focus { border-bottom-color: var(--purple-light); }
+.q-input::placeholder { color: rgba(139,92,246,0.4); }
+.q-input.error { border-bottom-color: #E879A0; }
+
+textarea.q-input {
+  resize: none; min-height: 110px;
+  border: 1.5px solid var(--border); border-radius: 12px;
+  padding: 0.85rem; background: var(--surface2);
+  font-size: 1rem;
+}
+textarea.q-input:focus { border-color: var(--purple-light); }
+textarea.q-input.error { border-color: #E879A0; }
+
+/* country select */
+.country-select {
+  width: 100%; background: var(--surface2);
+  border: 1.5px solid var(--border); border-radius: 12px;
+  color: var(--text); font-family: 'DM Sans', sans-serif;
+  font-size: 1rem; padding: 0.85rem 2.5rem 0.85rem 1rem;
+  outline: none; cursor: pointer; transition: border-color 0.3s;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B5CF6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+  min-height: 48px;
+}
+.country-select:focus { border-color: var(--purple-light); }
+.country-select.error { border-color: #E879A0; }
+
+/* options */
+.options-grid { display: flex; flex-direction: column; gap: 0.6rem; }
+.opt {
+  display: flex; align-items: flex-start; gap: 0.85rem;
+  padding: 0.85rem 1rem; border: 1.5px solid var(--border); border-radius: 12px;
+  cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  background: var(--surface2); touch-action: manipulation;
+  min-height: 48px;
+}
+.opt:active { background: rgba(139,92,246,0.12); }
+.opt.selected { border-color: var(--purple); background: rgba(139,92,246,0.15); }
+.opt-key {
+  flex-shrink: 0; width: 26px; height: 26px;
+  border: 1.5px solid var(--muted); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 500; color: var(--muted);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  margin-top: 1px;
+}
+.opt.selected .opt-key { border-color: var(--purple); color: var(--purple-light); background: rgba(139,92,246,0.25); }
+.opt-label { font-size: 0.9rem; line-height: 1.45; color: var(--text); padding-top: 2px; }
+.options-grid.error .opt:not(.selected) { border-color: rgba(232,121,160,0.4); }
+
+.err-msg { color: #E879A0; font-size: 0.76rem; margin-top: 0.45rem; display: none; }
+.err-msg.show { display: block; }
+
+/* next btn */
+.next-btn {
+  margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.8rem 1.8rem; background: var(--purple); color: #fff;
+  border: none; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+  cursor: pointer; transition: background 0.2s, transform 0.15s;
+  -webkit-appearance: none; touch-action: manipulation; min-height: 48px;
+}
+.next-btn:active { background: var(--purple-glow); transform: scale(0.97); }
+.next-hint {
+  display: none; /* hidden on mobile, shown on desktop */
+  margin-left: 0.8rem; font-size: 0.7rem; color: var(--muted); vertical-align: middle;
+}
+
+/* ---- THANKS ---- */
+#screen-thanks {
+  text-align: center; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 2.5rem 1.5rem;
+  padding-top: calc(2.5rem + env(safe-area-inset-top));
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+}
+.thanks-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 6vw, 3rem);
+  font-weight: 700; color: #fff; margin-bottom: 1rem;
+}
+.thanks-body { font-size: 0.98rem; line-height: 1.75; color: var(--muted); max-width: 480px; margin: 0 auto; }
+.thanks-body strong { color: var(--purple-light); }
+.thanks-date {
+  margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.6rem 1.2rem; border: 1.5px solid var(--gold); border-radius: 50px;
+  font-size: 0.85rem; color: var(--gold-light); letter-spacing: 0.05em;
+}
+.schedule-box {
+  margin-top: 1rem; display: inline-flex; flex-direction: column; gap: 0.45rem;
+  text-align: left; background: rgba(139,92,246,0.08);
+  border: 1px solid rgba(139,92,246,0.2); border-radius: 14px;
+  padding: 1rem 1.25rem; width: 100%; max-width: 320px;
+}
+.schedule-label {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.2rem; text-align: center;
+}
+.schedule-row { font-size: 0.88rem; color: var(--text); }
+.schedule-divider {
+  border-top: 1px solid rgba(139,92,246,0.2);
+  margin-top: 0.4rem; padding-top: 0.85rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.55rem;
+}
+.doubt-text { font-size: 0.85rem; color: var(--muted); text-align: center; }
+.wa-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1.35rem; background: var(--purple); color: #fff;
+  border-radius: 50px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem; font-weight: 500; text-decoration: none;
+  touch-action: manipulation; min-height: 48px;
+  transition: background 0.2s;
+}
+.wa-btn:active { background: var(--purple-glow); }
+
+/* ---- BACK ---- */
+.back-btn {
+  position: fixed; bottom: 1.5rem; left: 1.5rem;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  background: none; border: 1px solid var(--border); color: var(--muted);
+  padding: 0.5rem 0.9rem; border-radius: 6px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.78rem;
+  cursor: pointer; z-index: 100; opacity: 0; pointer-events: none;
+  transition: color 0.2s, border-color 0.2s, opacity 0.2s;
+  touch-action: manipulation; min-height: 44px;
+}
+.back-btn.visible { opacity: 1; pointer-events: all; }
+.back-btn:active { color: var(--text); border-color: var(--purple-light); }
+
+/* ---- DESKTOP ENHANCEMENTS ---- */
+@media (min-width: 600px) {
+  .next-hint { display: inline-block; }
+  .orb-1 { width: 400px; height: 400px; }
+  .orb-2 { width: 300px; height: 300px; }
+  .opt:hover { border-color: var(--purple-light); background: rgba(139,92,246,0.08); }
+  .start-btn:hover { background: var(--purple-glow); transform: translateY(-2px); box-shadow: 0 0 40px rgba(139,92,246,0.6); }
+  .next-btn:hover { background: var(--purple-glow); transform: translateY(-1px); }
+  .back-btn:hover { color: var(--text); border-color: var(--purple-light); }
+  .screen { padding: 2rem; }
+  .screen-scroll { padding: 5rem 2rem 4rem; }
+  #screen-thanks { padding: 3rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="balloonCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:2;"></canvas>
+<div id="particles" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="progress-bar" id="progressBar" style="width:0%"></div>
+<div class="step-counter" id="stepCounter"></div>
+
+<!-- SCREEN 0: HERO -->
+<div class="screen active" id="screen-0" style="text-align:center;">
+  <p class="hero-subtitle">✦ Una experiencia especial te espera</p>
+  <h1 class="hero-title">¡Quiero<em>Conocerte!</em></h1>
+  <button class="start-btn" onclick="nextScreen()">
+    Comenzar
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </button>
+</div>
+
+<!-- SCREEN 1: Nombre -->
+<div class="screen" id="screen-1">
+  <div class="question-wrap">
+    <p class="q-num">01</p>
+    <p class="q-text">¿Cuál es tu nombre?</p>
+    <p class="q-required">Campo obligatorio</p>
+    <input class="q-input" id="q1" type="text" placeholder="Escribe tu nombre aquí..." autocomplete="given-name" />
+    <p class="err-msg" id="err1">Por favor escribe tu nombre para continuar.</p>
+    <div>
+      <button class="next-btn" onclick="goNext(1)">
+        Continuar
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <span class="next-hint">o presiona <kbd style="background:rgba(255,255,255,0.08);padding:1px 5px;border-radius:4px;font-size:0.7rem;">Enter ↵</kbd></span>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 2: País -->
+<div class="screen" id="screen-2">
+  <div class="question-wrap">
+    <p class="q-num">02</p>
+    <p class="q-text">¿En qué país te encuentras?</p>
+    <p class="q-required">Campo obligatorio</p>
+    <select class="country-select" id="q2country">
+      <option value="" disabled selected>Selecciona tu país...</option>
+      <option value="Colombia">🇨🇴 Colombia</option>
+      <option value="México">🇲🇽 México</option>
+      <option value="Estados Unidos">🇺🇸 Estados Unidos</option>
+      <option value="Puerto Rico">🇵🇷 Puerto Rico</option>
+      <option value="Costa Rica">🇨🇷 Costa Rica</option>
+      <option value="Perú">🇵🇪 Perú</option>
+      <option value="Ecuador">🇪🇨 Ecuador</option>
+      <option value="Chile">🇨🇱 Chile</option>
+      <option value="Venezuela">🇻🇪 Venezuela</option>
+      <option value="Otros">🌎 Otros</option>
+    </select>
+    <p class="err-msg" id="err2">Por favor selecciona tu país para continuar.</p>
+    <div>
+      <button class="next-btn" onclick="if(validate(2)) showScreen(4)">
+        Continuar
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 4: Ocupación -->
+<div class="screen" id="screen-4">
+  <div class="question-wrap">
+    <p class="q-num">03</p>
+    <p class="q-text">¿A qué te dedicas actualmente?</p>
+    <p class="q-required">Campo obligatorio</p>
+    <input class="q-input" id="q4" type="text" placeholder="Cuéntame un poco..." autocomplete="off" />
+    <p class="err-msg" id="err4">Por favor cuéntanos a qué te dedicas.</p>
+    <div>
+      <button class="next-btn" onclick="goNext(4)">
+        Continuar
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 5: Experiencia globos -->
+<div class="screen-scroll" id="screen-5">
+  <div class="question-wrap">
+    <p class="q-num">04</p>
+    <p class="q-text">¿Tienes experiencia en la decoración con globos?</p>
+    <p class="q-required">Campo obligatorio — elige una opción</p>
+    <div class="options-grid" id="q5-opts">
+      <div class="opt" onclick="selectOpt('q5',0,this)"><div class="opt-key">A</div><span class="opt-label">Sí, tengo más de 3 años de experiencia.</span></div>
+      <div class="opt" onclick="selectOpt('q5',1,this)"><div class="opt-key">B</div><span class="opt-label">Tengo un año de experiencia vendiendo este servicio.</span></div>
+      <div class="opt" onclick="selectOpt('q5',2,this)"><div class="opt-key">C</div><span class="opt-label">Solo he decorado para mis familiares y amigos.</span></div>
+      <div class="opt" onclick="selectOpt('q5',3,this)"><div class="opt-key">D</div><span class="opt-label">No tengo nada de experiencia y me emociona aprender.</span></div>
+    </div>
+    <p class="err-msg" id="err5">Por favor selecciona una opción para continuar.</p>
+    <button class="next-btn" onclick="goNext(5)">
+      Continuar
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- SCREEN 6: Desafío -->
+<div class="screen" id="screen-6">
+  <div class="question-wrap">
+    <p class="q-num">05</p>
+    <p class="q-text">Cuéntame, ¿cuál es tu desafío actual?</p>
+    <p class="q-required">Campo obligatorio</p>
+    <textarea class="q-input" id="q6" placeholder="Comparte lo que está en tu corazón..."></textarea>
+    <p class="err-msg" id="err6">Por favor cuéntanos tu desafío actual.</p>
+    <button class="next-btn" onclick="goNext(6)">
+      Continuar
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- SCREEN 7: Sueño -->
+<div class="screen" id="screen-7">
+  <div class="question-wrap">
+    <p class="q-num">06</p>
+    <p class="q-text">¿Cuál es tu sueño más grande?</p>
+    <p class="q-required">Campo obligatorio</p>
+    <textarea class="q-input" id="q7" placeholder="Atrévete a soñar en grande..."></textarea>
+    <p class="err-msg" id="err7">Por favor comparte tu sueño más grande.</p>
+    <button class="next-btn" onclick="goNext(7)">
+      Continuar
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- SCREEN 8: Dudas -->
+<div class="screen" id="screen-8">
+  <div class="question-wrap">
+    <p class="q-num">07</p>
+    <p class="q-text">Escribe aquí todas las dudas sobre el evento</p>
+    <p class="q-required">Campo obligatorio</p>
+    <textarea class="q-input" id="q8" placeholder="No hay pregunta pequeña, todas son bienvenidas..." style="min-height:120px;"></textarea>
+    <p class="err-msg" id="err8">Por favor escribe tus dudas para continuar.</p>
+    <button class="next-btn" id="submitBtn" onclick="sendForm()">Enviar respuestas ✦</button>
+  </div>
+</div>
+
+<!-- THANKS -->
+<div class="screen" id="screen-thanks" style="text-align:center; overflow-y:auto; -webkit-overflow-scrolling:touch;">
+  <h2 class="thanks-title">¡Gracias por tu respuesta!</h2>
+  <p class="thanks-body">
+    Te espero en el comienzo de la <strong>EXPERIENCIA</strong> de<br>
+    <span style="font-family:'Playfair Display',serif; font-size:1.15em; color:#fff; font-style:italic;">Un Viaje por el Mundo de la Decoración con Globos.</span>
+  </p>
+  <div style="margin-top:1.5rem; display:flex; flex-direction:column; align-items:center; gap:0.5rem;">
+    <span class="thanks-date">✦ &nbsp;Del 1 al 4 de Junio 2026 &nbsp;✦</span>
+  </div>
+  <div class="schedule-box" style="margin: 1rem auto 0;">
+    <p class="schedule-label">⏰ Horarios</p>
+    <p class="schedule-row">🕕 <strong style="color:var(--purple-light);">6:00 PM</strong> — CDMX 🇲🇽 · Costa Rica 🇨🇷</p>
+    <p class="schedule-row">🕖 <strong style="color:var(--purple-light);">7:00 PM</strong> — Colombia 🇨🇴 · Perú 🇵🇪</p>
+    <p class="schedule-row">🕗 <strong style="color:var(--purple-light);">8:00 PM</strong> — Miami 🇺🇸 · Puerto Rico 🇵🇷</p>
+    <div class="schedule-divider">
+      <p class="doubt-text">¿Tienes alguna duda?</p>
+      <a href="https://wa.link/um2pts" target="_blank" rel="noopener" class="wa-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="12" cy="10" r="1"/><circle cx="8" cy="10" r="1"/><circle cx="16" cy="10" r="1"/></svg>
+        Habla con tu Tutora
+      </a>
+    </div>
+  </div>
+</div>
+
+<button class="back-btn" id="backBtn" onclick="prevScreen()">← Atrás</button>
+
+<script>
+let current = 0;
+const TOTAL = 9;
+const optSelections = {};
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyzZJep_xCtMYT8pvAFKS0YmNOH7mmU6F7NCifAfp-pAvnHPAFDwU_MVotPthq5pdvz/exec';
+
+const EXPERIENCIA_OPTS = [
+  'Sí, tengo más de 3 años de experiencia.',
+  'Tengo un año de experiencia vendiendo este servicio.',
+  'Solo he decorado para mis familiares y amigos.',
+  'No tengo nada de experiencia y me emociona aprender.'
+];
+
+function sendForm() {
+  if (!validate(8)) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  const payload = {
+    nombre:      document.getElementById('q1').value.trim(),
+    pais:        document.getElementById('q2country').value,
+    ocupacion:   document.getElementById('q4').value.trim(),
+    experiencia: optSelections['q5'] !== undefined ? EXPERIENCIA_OPTS[optSelections['q5']] : '',
+    desafio:     document.getElementById('q6').value.trim(),
+    sueno:       document.getElementById('q7').value.trim(),
+    dudas:       document.getElementById('q8').value.trim()
+  };
+
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    showScreen(TOTAL);
+  })
+  .catch(() => {
+    // no-cors always resolves, this only fires on network failure
+    showScreen(TOTAL);
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.textContent = 'Enviar respuestas ✦';
+  });
+}
+
+
+function getScreenEl(n) {
+  return n === TOTAL ? document.getElementById('screen-thanks') : document.getElementById('screen-' + n);
+}
+
+function showScreen(n) {
+  const prev = current;
+  document.querySelectorAll('.screen, .screen-scroll').forEach(s => s.classList.remove('active','exit'));
+  const oldEl = getScreenEl(prev);
+  if (oldEl) { oldEl.classList.add('exit'); setTimeout(() => oldEl.classList.remove('exit'), 600); }
+  const newEl = getScreenEl(n);
+  if (newEl) { setTimeout(() => { newEl.classList.add('active'); newEl.scrollTop = 0; }, 50); }
+  current = n;
+  updateProgress();
+  if (newEl) {
+    const inp = newEl.querySelector('.q-input');
+    if (inp && inp.tagName !== 'TEXTAREA' && inp.tagName !== 'SELECT') {
+      setTimeout(() => inp.focus(), 450);
+    }
+  }
+  if (n === TOTAL) setTimeout(launchConfetti, 300);
+}
+
+function updateProgress() {
+  const pct = current === 0 ? 0 : (current / TOTAL) * 100;
+  document.getElementById('progressBar').style.width = (current === TOTAL ? 100 : pct) + '%';
+  const ctr = document.getElementById('stepCounter');
+  const back = document.getElementById('backBtn');
+  if (current > 0 && current < TOTAL) {
+    ctr.textContent = current + ' / ' + (TOTAL - 1);
+    ctr.classList.add('visible');
+    back.classList.add('visible');
+  } else {
+    ctr.classList.remove('visible');
+    back.classList.remove('visible');
+  }
+}
+
+function clearErr(id) { const e = document.getElementById(id); if (e) e.classList.remove('show'); }
+function showErr(id)  { const e = document.getElementById(id); if (e) e.classList.add('show'); }
+
+function validate(n) {
+  clearErr('err' + n);
+  if (n === 1) { const v = document.getElementById('q1').value.trim(); if (!v) { document.getElementById('q1').classList.add('error'); showErr('err1'); return false; } document.getElementById('q1').classList.remove('error'); }
+  if (n === 2) { const v = document.getElementById('q2country').value; if (!v) { document.getElementById('q2country').classList.add('error'); showErr('err2'); return false; } document.getElementById('q2country').classList.remove('error'); }
+  if (n === 3) { return true; }
+  if (n === 4) { const v = document.getElementById('q4').value.trim(); if (!v) { document.getElementById('q4').classList.add('error'); showErr('err4'); return false; } document.getElementById('q4').classList.remove('error'); }
+  if (n === 5) { if (optSelections['q5'] === undefined) { document.getElementById('q5-opts').classList.add('error'); showErr('err5'); return false; } document.getElementById('q5-opts').classList.remove('error'); }
+  if (n === 6) { const v = document.getElementById('q6').value.trim(); if (!v) { document.getElementById('q6').classList.add('error'); showErr('err6'); return false; } document.getElementById('q6').classList.remove('error'); }
+  if (n === 7) { const v = document.getElementById('q7').value.trim(); if (!v) { document.getElementById('q7').classList.add('error'); showErr('err7'); return false; } document.getElementById('q7').classList.remove('error'); }
+  if (n === 8) { const v = document.getElementById('q8').value.trim(); if (!v) { document.getElementById('q8').classList.add('error'); showErr('err8'); return false; } document.getElementById('q8').classList.remove('error'); }
+  return true;
+}
+
+function goNext(fromScreen) { if (!validate(fromScreen)) return; showScreen(fromScreen + 1); }
+function nextScreen() { showScreen(current + 1); }
+function prevScreen() { if (current === 4) showScreen(2); else if (current > 0) showScreen(current - 1); }
+
+function selectOpt(name, idx, el) {
+  el.closest('.options-grid').querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  optSelections[name] = idx;
+  clearErr('err5');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && current > 0 && current < TOTAL) {
+    if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') return;
+    goNext(current);
+  }
+});
+
+// ---- CONFETTI ----
+function launchConfetti() {
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:999;';
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const COLORS = ['#8B5CF6','#A78BFA','#D946EF','#F0ABFC','#FDE68A','#FCA5A5','#6EE7B7','#38BDF8','#FB923C','#ffffff','#C4B5FD','#F9A8D4'];
+  const pieces = [];
+  for (let i = 0; i < 180; i++) {
+    const type = Math.random() < 0.45 ? 'ribbon' : (Math.random() < 0.5 ? 'rect' : 'circle');
+    pieces.push({ type, x: Math.random()*canvas.width, y: -20-Math.random()*canvas.height*0.4,
+      w: type==='ribbon'?4+Math.random()*5:7+Math.random()*8, h: type==='ribbon'?18+Math.random()*26:7+Math.random()*8,
+      color: COLORS[Math.floor(Math.random()*COLORS.length)],
+      vx:(Math.random()-0.5)*3.5, vy:1.8+Math.random()*3,
+      angle:Math.random()*Math.PI*2, spin:(Math.random()-0.5)*0.18,
+      wave:Math.random()*Math.PI*2, waveSpeed:0.04+Math.random()*0.05, waveAmp:1.5+Math.random()*2.5,
+      alpha:1, decay:0.002+Math.random()*0.001 });
+  }
+  setTimeout(() => {
+    for (let i = 0; i < 100; i++) {
+      const type = Math.random()<0.5?'ribbon':'rect';
+      pieces.push({ type, x:Math.random()*canvas.width, y:-10-Math.random()*180,
+        w:type==='ribbon'?3+Math.random()*5:6+Math.random()*7, h:type==='ribbon'?16+Math.random()*24:6+Math.random()*7,
+        color:COLORS[Math.floor(Math.random()*COLORS.length)],
+        vx:(Math.random()-0.5)*4, vy:1.5+Math.random()*3,
+        angle:Math.random()*Math.PI*2, spin:(Math.random()-0.5)*0.2,
+        wave:Math.random()*Math.PI*2, waveSpeed:0.04+Math.random()*0.05, waveAmp:1.5+Math.random()*3,
+        alpha:1, decay:0.002+Math.random()*0.001 });
+    }
+  }, 600);
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive = false;
+    pieces.forEach(p => {
+      if (p.alpha <= 0) return; alive = true;
+      p.wave += p.waveSpeed; p.x += p.vx+Math.sin(p.wave)*p.waveAmp;
+      p.y += p.vy; p.angle += p.spin; p.vy += 0.04;
+      p.alpha -= p.y > canvas.height*0.75 ? p.decay*3 : p.decay*0.3;
+      ctx.save(); ctx.globalAlpha = Math.max(0,p.alpha);
+      ctx.translate(p.x,p.y); ctx.rotate(p.angle); ctx.fillStyle = p.color;
+      if (p.type==='circle') { ctx.beginPath(); ctx.arc(0,0,p.w/2,0,Math.PI*2); ctx.fill(); }
+      else if (p.type==='ribbon') {
+        ctx.beginPath(); ctx.moveTo(-p.w/2,-p.h/2);
+        ctx.bezierCurveTo(p.w,-p.h/4,-p.w,p.h/4,p.w/2,p.h/2);
+        ctx.lineWidth=p.w*0.7; ctx.strokeStyle=p.color; ctx.lineCap='round'; ctx.stroke();
+      } else { ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+      ctx.restore();
+    });
+    frame++;
+    if (alive || frame < 180) requestAnimationFrame(draw); else canvas.remove();
+  }
+  draw();
+}
+
+// ---- BALLOONS ----
+(function() {
+  const canvas = document.getElementById('balloonCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+  const COLORS = ['#8B5CF6','#A78BFA','#C4B5FD','#D946EF','#E879F9','#38BDF8','#FB923C','#34D399','#FCD34D','#F9A8D4','#818CF8'];
+
+  function drawBalloon(x, y, r, color, alpha, tilt) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.rotate(tilt);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r*0.75, r, 0, 0, Math.PI*2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(-r*0.22, -r*0.3, r*0.16, r*0.22, -0.4, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, r+3, r*0.09, 0, Math.PI*2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0, r+6);
+    ctx.bezierCurveTo(r*0.4, r*1.6, -r*0.4, r*2.2, r*0.1, r*2.8);
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const COUNT = Math.min(18, Math.floor(window.innerWidth / 55));
+  const balloons = [];
+  for (let i = 0; i < COUNT; i++) {
+    const r = 14 + Math.random()*18;
+    balloons.push({
+      x: Math.random()*canvas.width, y: Math.random()*canvas.height, r,
+      color: COLORS[Math.floor(Math.random()*COLORS.length)],
+      vy: 0.3+Math.random()*0.45,
+      wobble: Math.random()*Math.PI*2, wobbleSpeed: 0.005+Math.random()*0.008, wobbleAmp: 15+Math.random()*20,
+      tilt: (Math.random()-0.5)*0.25, tiltDir: (Math.random()-0.5)*0.0015,
+      alpha: 0.18+Math.random()*0.15,
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    balloons.forEach(b => {
+      b.y -= b.vy; b.wobble += b.wobbleSpeed; b.tilt += b.tiltDir;
+      if (b.y < -b.r*5) { b.y = canvas.height+b.r*2; b.x = Math.random()*canvas.width; }
+      drawBalloon(b.x+Math.sin(b.wobble)*b.wobbleAmp, b.y, b.r, b.color, b.alpha, b.tilt);
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// ---- PARTICLES ----
+const pc = document.getElementById('particles');
+if (pc) {
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const sz = Math.random()*4+2;
+    p.style.cssText = 'width:'+sz+'px;height:'+sz+'px;left:'+Math.random()*100+'%;animation-duration:'+(Math.random()*12+8)+'s;animation-delay:'+(Math.random()*10)+'s;opacity:0;';
+    pc.appendChild(p);
+  }
+}
+</script>
+</body>
+</html>
